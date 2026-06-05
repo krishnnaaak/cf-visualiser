@@ -61,7 +61,7 @@ export default function Rating() {
   const contestsToTarget = slope > 0 ? Math.ceil((targetRating - (ratingHistory.at(-1)?.newRating ?? 0)) / slope) : null
 
   return (
-    <div className="p-6 space-y-6 max-w-5xl">
+    <div className="p-6 space-y-6 w-full">
       <h2 className="section-title">📈 Rating History & Prediction</h2>
 
       {/* Stats row */}

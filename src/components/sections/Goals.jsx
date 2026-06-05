@@ -31,7 +31,7 @@ export default function Goals() {
   const tagSolvedMap = Object.fromEntries(tagStats.map(t => [t.tag, t.solved]))
 
   return (
-    <div className="p-6 space-y-6 max-w-4xl">
+    <div className="p-6 space-y-6 w-full">
       <h2 className="section-title">🚀 Goal Tracker & Roadmap</h2>
 
       {/* Target selector */}

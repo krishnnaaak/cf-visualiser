@@ -15,7 +15,7 @@ export default function Skills() {
   const radarData = top10.map(t => ({ tag: t.tag.length > 12 ? t.tag.slice(0, 12) + '…' : t.tag, score: t.score }))
 
   return (
-    <div className="p-6 space-y-6 max-w-5xl">
+    <div className="p-6 space-y-6 w-full">
       <h2 className="section-title">🎯 Skill Analysis</h2>
 
       <div className="grid md:grid-cols-2 gap-6">

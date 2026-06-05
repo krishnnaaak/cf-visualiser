@@ -25,7 +25,7 @@ export default function Contests() {
   })
 
   return (
-    <div className="p-6 space-y-6 max-w-5xl">
+    <div className="p-6 space-y-6 w-full">
       <h2 className="section-title">🏆 Contest Analytics</h2>
 
       {contestStats && (

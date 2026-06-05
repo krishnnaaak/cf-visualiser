@@ -56,7 +56,7 @@ export default function Activity() {
   const bestMonthLabel = bestMonth ? new Date(bestMonth[0] + '-01').toLocaleDateString('en-US', { month: 'long', year: 'numeric' }) : '—'
 
   return (
-    <div className="p-6 space-y-6 max-w-5xl">
+    <div className="p-6 space-y-6 w-full">
       <h2 className="section-title">🔥 Activity Overview</h2>
 
       {/* Streak + stats */}

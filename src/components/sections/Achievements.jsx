@@ -9,7 +9,7 @@ export default function Achievements() {
   const level = Math.floor(totalXP / 100) + 1
 
   return (
-    <div className="p-6 space-y-6 max-w-4xl">
+    <div className="p-6 space-y-6 w-full">
       <h2 className="section-title">🏅 Achievements</h2>
 
       {/* XP bar */}

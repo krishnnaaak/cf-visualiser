@@ -46,7 +46,7 @@ export default function Recommendations() {
   )
 
   return (
-    <div className="p-6 space-y-6 max-w-5xl">
+    <div className="p-6 space-y-6 w-full">
       <h2 className="section-title">💡 Smart Problem Recommendations</h2>
       <div className="text-xs text-slate-500 font-mono bg-slate-800/50 rounded-lg px-3 py-2 border border-slate-700">
         Problems scored by: weak tag (+3), growth zone rating {user.rating+100}–{user.rating+250} (+2), strong tag (-1). Already solved problems excluded.
