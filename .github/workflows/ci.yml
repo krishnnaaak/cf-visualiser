@@ -1,0 +1,65 @@
+name: CI
+
+# Runs automatically on every push and every pull request targeting main.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  frontend:
+    name: Build frontend
+    runs-on: ubuntu-latest
+    steps:
+      # Checks out your repo code into the runner
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # Installs the specific Node version your project expects
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm install --legacy-peer-deps
+
+      # Same "npm run build" you run locally - if this fails, CI fails,
+      # catching build-breaking bugs before they reach main.
+      - name: Build
+        run: npm run build
+
+  backend:
+    name: Install backend deps
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+
+      - name: Install dependencies
+        working-directory: ./server
+        run: npm install
+
+  docker:
+    name: Build Docker images
+    runs-on: ubuntu-latest
+    # Only build Docker images after both apps are confirmed to install/build cleanly
+    needs: [frontend, backend]
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Build backend image
+        run: docker build -t cf-visualiser-backend ./server
+
+      - name: Build frontend image
+        run: docker build -t cf-visualiser-frontend .
